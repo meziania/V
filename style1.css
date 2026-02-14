@@ -18,6 +18,9 @@ body {
   background-color: var(--dark-color);
   overflow: hidden;
   perspective: 1000px;
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .night {
@@ -34,6 +37,49 @@ body {
   background-size: cover; /* Cover the entire page */
   background-position: center; /* Center the image */
   background-repeat: no-repeat; /* Prevent tiling */}
+
+.loving-message {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 90%;
+  max-width: 600px;
+  z-index: 5;
+  text-align: center;
+  padding: 20px;
+  animation: fadeInMessage 2s ease-in;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes fadeInMessage {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -45%);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
+.message-text {
+  color: rgb(255, 255, 255);
+  font-size: 18px;
+  line-height: 1.8;
+  font-family: 'Georgia', 'Times New Roman', serif;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  background: rgba(0, 0, 0, 0.3);
+  padding: 25px;
+  border-radius: 15px;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
 
 .flowers {
   position: relative;
@@ -988,4 +1034,190 @@ body {
 }
 .not-loaded * {
   animation-play-state: paused !important;
+}
+
+/* Responsive styles for mobile devices */
+@media screen and (max-width: 768px) {
+  .night {
+    background-size: cover;
+    background-position: center;
+  }
+
+  .night h1 {
+    font-size: 20px !important;
+    margin-top: 5% !important;
+    padding: 0 15px;
+  }
+
+  .loving-message {
+    width: 95%;
+    max-width: 500px;
+    padding: 15px;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .message-text {
+    font-size: 16px;
+    line-height: 1.6;
+    padding: 20px;
+  }
+
+  .flowers {
+    transform: scale(0.7);
+  }
+
+  .flower {
+    bottom: 5vmin;
+  }
+
+  .flower--1 .flower__line {
+    height: 50vmin;
+  }
+
+  .flower--2 .flower__line {
+    height: 45vmin;
+  }
+
+  .flower__line {
+    height: 40vmin;
+  }
+
+  .long-g {
+    bottom: 20vmin;
+  }
+
+  .long-g--1 {
+    bottom: -5vmin;
+  }
+
+  .long-g--2,
+  .long-g--3 {
+    bottom: -8vmin;
+  }
+
+  .long-g--4 {
+    bottom: -8vmin;
+  }
+
+  .long-g--6 {
+    bottom: -25vmin;
+  }
+
+  .long-g--7 {
+    bottom: 15vmin;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .night h1 {
+    font-size: 16px !important;
+    margin-top: 3% !important;
+    padding: 0 10px;
+  }
+
+  .loving-message {
+    width: 95%;
+    padding: 10px;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  .message-text {
+    font-size: 14px;
+    line-height: 1.5;
+    padding: 15px;
+  }
+
+  .flowers {
+    transform: scale(0.6);
+  }
+
+  .flower {
+    bottom: 3vmin;
+  }
+
+  .flower--1 .flower__line {
+    height: 45vmin;
+  }
+
+  .flower--2 .flower__line {
+    height: 40vmin;
+  }
+
+  .flower__line {
+    height: 35vmin;
+  }
+
+  .long-g {
+    bottom: 15vmin;
+  }
+
+  .long-g--1 {
+    bottom: -10vmin;
+  }
+
+  .long-g--2,
+  .long-g--3 {
+    bottom: -12vmin;
+  }
+
+  .long-g--4 {
+    bottom: -12vmin;
+  }
+
+  .long-g--6 {
+    bottom: -30vmin;
+  }
+
+  .long-g--7 {
+    bottom: 10vmin;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  .night h1 {
+    font-size: 14px !important;
+  }
+
+  .flowers {
+    transform: scale(0.5);
+  }
+
+  .message-text {
+    font-size: 13px;
+    padding: 12px;
+  }
+}
+
+/* Landscape orientation for mobile */
+@media screen and (max-width: 768px) and (orientation: landscape) {
+  .night h1 {
+    font-size: 18px !important;
+    margin-top: 2% !important;
+  }
+
+  .flowers {
+    transform: scale(0.6);
+  }
+
+  .flower {
+    bottom: 2vmin;
+  }
+
+  .loving-message {
+    top: 50%;
+    width: 90%;
+    max-width: 700px;
+  }
+
+  .message-text {
+    font-size: 15px;
+    padding: 18px;
+  }
 }/*# sourceMappingURL=style.css.map */

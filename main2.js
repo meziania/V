@@ -104,8 +104,8 @@ document.addEventListener("DOMContentLoaded", function () {
         btns.style.display = "none";
         wedate.innerText = "We are each other's valentine now. I love you cutie. ❤️😘";
 
-        // Open index1.html in a new tab
-        window.open("index1.html", "_blank");
+        // Open index1.html in the same tab
+        window.location.href = "index1.html";
 
     } else {
         alert("Don't say yes right away, cutie. Play around a bit 😉😘");
